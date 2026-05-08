@@ -11,7 +11,7 @@ import {
   FileText,
   Scale,
   HeartHandshake
-} from "lucide-react"
+ } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import { cn } from "@/lib/utils"
@@ -111,7 +111,7 @@ export default function FundamentalsPage() {
                         </div>
                         <h3 className="text-2xl font-bold relative z-10">Case Scenario</h3>
                         <p className="text-sm text-white/80 leading-relaxed relative z-10">
-                            A patient refuses their morning cardiac medication because "it makes them dizzy." Which ethical principle are you balancing when you explain the benefits while respecting their choice?
+                            A patient refuses their morning cardiac medication because &quot;it makes them dizzy.&quot; Which ethical principle are you balancing when you explain the benefits while respecting their choice?
                         </p>
                         <div className="flex gap-3 relative z-10">
                             <Button className="bg-white text-apple-blue font-bold rounded-2xl grow">Answer: Autonomy</Button>
@@ -123,7 +123,7 @@ export default function FundamentalsPage() {
     )
 }
 
-function Zap(props: any) {
+function Zap(props: React.SVGProps<SVGSVGElement> & { size?: number | string }) {
   return (
     <svg
       {...props}

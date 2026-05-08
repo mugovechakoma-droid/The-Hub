@@ -16,7 +16,7 @@ import {
   FileText,
   UserCircle,
   Stethoscope
-} from "lucide-react"
+ } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import { motion } from "framer-motion"
@@ -41,8 +41,10 @@ export default function Dashboard() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("moduleProgress") || "{}")
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       setProgress(saved)
       const done = Object.values(saved as Record<string, boolean>).filter(Boolean).length
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       setCompletedCount(done)
     } catch {}
   }, [])

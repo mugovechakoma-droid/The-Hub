@@ -19,7 +19,7 @@ import {
   Bell,
   SearchIcon,
   LayoutGrid
-} from "lucide-react"
+ } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
 import { Progress } from "@/components/ui/Progress"
@@ -314,7 +314,7 @@ export default function ModulesPage() {
     )
 }
 
-function TrendingUp(props: any) {
+function TrendingUp(props: React.SVGProps<SVGSVGElement> & { size?: number | string }) {
     return (
       <svg
         {...props}

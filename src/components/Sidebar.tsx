@@ -17,8 +17,9 @@ import {
   LayoutGrid,
   BookOpen,
   FlaskConical,
-  FolderOpen
-} from "lucide-react"
+  FolderOpen,
+  Heart
+ } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
@@ -53,6 +54,7 @@ export function Sidebar() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("moduleProgress") || "{}")
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       setProgress(saved)
     } catch {}
   }, [])

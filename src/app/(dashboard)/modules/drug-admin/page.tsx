@@ -183,7 +183,7 @@ export default function DrugAdminPage() {
             <Card className="apple-card border-none bg-apple-gray-6 dark:bg-apple-gray-2/20 p-8">
                 <div className="space-y-4 text-center">
                     <h3 className="text-xl font-bold">Need help with calculations?</h3>
-                    <p className="text-muted-foreground">Practice makes perfect. Complete our "Dose Calculation" drills twice a week.</p>
+                    <p className="text-muted-foreground">Practice makes perfect. Complete our &quot;Dose Calculation&quot; drills twice a week.</p>
                     <Button variant="outline" className="rounded-full border-apple-blue text-apple-blue hover:bg-apple-blue/5">
                         Start Math Drills
                     </Button>

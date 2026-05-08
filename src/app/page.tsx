@@ -239,7 +239,7 @@ export default function LandingPage() {
                                     <h2 className="text-4xl md:text-5xl font-bold">Vital Signs</h2>
                                 </div>
                                 <p className="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto italic">
-                                    "Vital signs are the objective data that indicate the state of a patient's essential body functions."
+                                    &quot;Vital signs are the objective data that indicate the state of a patient&apos;s essential body functions.&quot;
                                 </p>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
                                     {[
@@ -261,7 +261,7 @@ export default function LandingPage() {
                                         Clinical Significance
                                     </h4>
                                     <p className="text-sm text-white/70">
-                                        In Zimbabwe's healthcare context, monitoring vital signs is the first line of defense in identifying sepsis, shock, or cardiorespiratory distress.
+                                        In Zimbabwe&apos;s healthcare context, monitoring vital signs is the first line of defense in identifying sepsis, shock, or cardiorespiratory distress.
                                     </p>
                                 </div>
                             </div>

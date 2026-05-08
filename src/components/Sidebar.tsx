@@ -17,7 +17,8 @@ import {
   LayoutGrid,
   BookOpen,
   FlaskConical,
-  FolderOpen
+  FolderOpen,
+  Heart
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -53,6 +54,7 @@ export function Sidebar() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("moduleProgress") || "{}")
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setProgress(saved)
     } catch {}
   }, [])

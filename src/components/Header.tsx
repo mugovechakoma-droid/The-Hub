@@ -1,12 +1,25 @@
 "use client"
 
 import React from "react"
-import { Search, Bell, Sun, Moon } from "lucide-react"
+import { Search, Bell, Sun, Moon, LogOut } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/Button"
+import { auth } from "@/lib/firebase/config"
+import { signOut } from "firebase/auth"
+import { useRouter } from "next/navigation"
 
 export function Header() {
   const { theme, setTheme } = useTheme()
+  const router = useRouter()
+
+  const handleLogout = async () => {
+      try {
+          await signOut(auth)
+          router.push("/")
+      } catch (error) {
+          console.error("Error signing out:", error)
+      }
+  }
 
   return (
     <header className="sticky top-0 z-30 w-full glass border-b border-border py-4 px-6 md:px-10 flex items-center justify-between">
@@ -32,7 +45,11 @@ export function Header() {
           {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
         </button>
         <div className="h-6 w-[1px] bg-border mx-2" />
-        <p className="text-xs font-medium text-muted-foreground hidden lg:block">Gokwe North School of Nursing</p>
+        <p className="text-xs font-medium text-muted-foreground hidden lg:block mr-2">Gokwe North</p>
+        <Button onClick={handleLogout} variant="ghost" size="sm" className="hidden md:flex text-muted-foreground hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 gap-2">
+            <LogOut className="w-4 h-4" />
+            <span className="text-xs">Logout</span>
+        </Button>
       </div>
     </header>
   )

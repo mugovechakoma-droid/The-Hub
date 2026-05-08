@@ -172,7 +172,7 @@ export default function AssessmentPage() {
                     <Card className="apple-card border-none bg-apple-blue text-white p-8">
                         <div className="flex flex-col gap-4">
                             <h3 className="text-xl font-bold">Daily Evaluation</h3>
-                            <p className="text-sm text-white/80">You've completed 8 checks in your General Survey module today.</p>
+                            <p className="text-sm text-white/80">You&apos;ve completed 8 checks in your General Survey module today.</p>
                             <div className="flex items-end gap-2">
                                 <span className="text-4xl font-black">65%</span>
                                 <span className="text-xs font-bold uppercase opacity-60 mb-2">Completion</span>

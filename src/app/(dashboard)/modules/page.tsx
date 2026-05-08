@@ -314,7 +314,7 @@ export default function ModulesPage() {
     )
 }
 
-function TrendingUp(props: any) {
+function TrendingUp(props: React.SVGProps<SVGSVGElement> & { size?: number | string }) {
     return (
       <svg
         {...props}

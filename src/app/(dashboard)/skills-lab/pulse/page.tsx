@@ -135,17 +135,17 @@ export default function PulseMeasurementPage() {
   const [rationaleOpen, setRationaleOpen] = useState<Record<number, boolean>>({ 0: true })
   const [completed, setCompleted] = useState(false)
 
-  const sectionRefs = {
-    overview:   useRef<HTMLDivElement>(null),
-    procedure:  useRef<HTMLDivElement>(null),
-    video:      useRef<HTMLDivElement>(null),
-    rationale:  useRef<HTMLDivElement>(null),
-    related:    useRef<HTMLDivElement>(null),
-  }
+  const overviewRef = useRef<HTMLDivElement>(null)
+  const procedureRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLDivElement>(null)
+  const rationaleRef = useRef<HTMLDivElement>(null)
+  const relatedRef = useRef<HTMLDivElement>(null)
+  const sectionRefs = { overview: overviewRef, procedure: procedureRef, video: videoRef, rationale: rationaleRef, related: relatedRef }
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("moduleProgress") || "{}")
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved["/skills-lab/pulse"]) setCompleted(true)
     } catch {}
   }, [])
@@ -232,7 +232,7 @@ export default function PulseMeasurementPage() {
         <div className="space-y-20 min-w-0">
 
           {/* ══ SECTION 1: OVERVIEW ══ */}
-          <section id="overview" ref={sectionRefs.overview} className="scroll-mt-28 space-y-8">
+          <section id="overview" ref={overviewRef} className="scroll-mt-28 space-y-8">
             <SectionLabel label="Section 1" />
             <h2 className="text-3xl font-bold tracking-tight">Overview</h2>
 
@@ -241,7 +241,7 @@ export default function PulseMeasurementPage() {
                 <Heart size={180} />
               </div>
               <blockquote className="relative z-10 text-2xl font-medium leading-relaxed italic">
-                "Pulse is the rhythmic expansion of an artery caused by the contraction of the heart."
+                &quot;Pulse is the rhythmic expansion of an artery caused by the contraction of the heart.&quot;
               </blockquote>
               <p className="text-white/60 mt-4 text-sm font-bold uppercase tracking-widest">Clinical Definition</p>
             </Card>
@@ -275,7 +275,7 @@ export default function PulseMeasurementPage() {
           </section>
 
           {/* ══ SECTION 2: PROCEDURE ══ */}
-          <section id="procedure" ref={sectionRefs.procedure} className="scroll-mt-28 space-y-8">
+          <section id="procedure" ref={procedureRef} className="scroll-mt-28 space-y-8">
             <SectionLabel label="Section 2" />
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-bold tracking-tight">Procedure: Radial Pulse</h2>
@@ -328,7 +328,7 @@ export default function PulseMeasurementPage() {
           </section>
 
           {/* ══ SECTION 3: VIDEO ══ */}
-          <section id="video" ref={sectionRefs.video} className="scroll-mt-28 space-y-8">
+          <section id="video" ref={videoRef} className="scroll-mt-28 space-y-8">
             <SectionLabel label="Section 3" />
             <h2 className="text-3xl font-bold tracking-tight">Video Demonstration</h2>
             <p className="text-muted-foreground">Watch a clinical demonstration of radial pulse measurement technique.</p>
@@ -344,7 +344,7 @@ export default function PulseMeasurementPage() {
           </section>
 
           {/* ══ SECTION 4: RATIONALE ══ */}
-          <section id="rationale" ref={sectionRefs.rationale} className="scroll-mt-28 space-y-8">
+          <section id="rationale" ref={rationaleRef} className="scroll-mt-28 space-y-8">
             <SectionLabel label="Section 4" />
             <h2 className="text-3xl font-bold tracking-tight">Nursing Science Rationale</h2>
             <p className="text-muted-foreground max-w-2xl leading-relaxed">
@@ -404,7 +404,7 @@ export default function PulseMeasurementPage() {
           </section>
 
           {/* ══ SECTION 5: RELATED LEARNING ══ */}
-          <section id="related" ref={sectionRefs.related} className="scroll-mt-28 space-y-8">
+          <section id="related" ref={relatedRef} className="scroll-mt-28 space-y-8">
             <SectionLabel label="Section 5" />
             <h2 className="text-3xl font-bold tracking-tight">Related Learning</h2>
 

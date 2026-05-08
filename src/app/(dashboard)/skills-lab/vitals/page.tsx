@@ -66,6 +66,7 @@ export default function SkillsLabVitalsPage() {
     useEffect(() => {
         try {
             const saved = JSON.parse(localStorage.getItem("moduleProgress") || "{}")
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             if (saved["/skills-lab/vitals"]) setCompleted(true)
         } catch {}
     }, [])
@@ -121,7 +122,7 @@ export default function SkillsLabVitalsPage() {
                         Definition
                     </h2>
                     <p className="text-muted-foreground leading-relaxed">
-                        Vital signs are the objective data that indicate the state of a patient's essential body functions. They provide a baseline for future comparisons and signal health changes.
+                        Vital signs are the objective data that indicate the state of a patient&apos;s essential body functions. They provide a baseline for future comparisons and signal health changes.
                     </p>
                     <div className="grid grid-cols-2 gap-4">
                         {[
